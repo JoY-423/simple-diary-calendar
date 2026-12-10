@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+    <title>简记日历</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Daily Notes</p>
+          <h1>简记日历</h1>
+        </div>
+        <div class="top-actions">
+          <button class="ghost-button" id="todayButton" type="button">今天</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel calendar-panel" aria-label="日历">
+          <div class="month-toolbar">
+            <button class="icon-button" id="prevMonth" type="button" aria-label="上个月">‹</button>
+            <h2 id="monthLabel">加载中</h2>
+            <button class="icon-button" id="nextMonth" type="button" aria-label="下个月">›</button>
+          </div>
+
+          <div class="weekday-row" aria-hidden="true">
+            <span>一</span>
+            <span>二</span>
+            <span>三</span>
+            <span>四</span>
+            <span>五</span>
+            <span>六</span>
+            <span>日</span>
+          </div>
+
+          <div class="calendar-grid" id="calendarGrid"></div>
+
+          <div class="month-summary">
+            <span id="monthCount">本月 0 天有记录</span>
+            <span id="savedCount">总计 0 篇</span>
+          </div>
+        </section>
+
+        <section class="panel editor-panel" aria-label="日记编辑器">
+          <div class="editor-heading">
+            <div>
+              <p class="eyebrow">Selected Day</p>
+              <h2 id="selectedDateTitle">选择日期</h2>
+            </div>
+            <span class="status" id="saveStatus">已准备</span>
+          </div>
+
+          <label class="field-label" for="entryText">今天做了些什么</label>
+          <textarea
+            id="entryText"
+            placeholder="写下今天完成的事、见到的人、想到的小片段……"
+            spellcheck="false"
+          ></textarea>
+          <div class="entry-meta">
+            <span id="wordCount">0 字</span>
+          </div>
+
+          <div class="image-section">
+            <div class="section-heading">
+              <div>
+                <h3>图片</h3>
+                <p>最多 6 张，会自动压缩后保存在本机浏览器里。</p>
+              </div>
+              <label class="ghost-button upload-button" for="imageInput">添加图片</label>
+              <input id="imageInput" type="file" accept="image/*" multiple>
+            </div>
+            <div class="image-grid" id="imageGrid"></div>
+          </div>
+
+          <div class="editor-actions">
+            <button class="primary-button" id="saveButton" type="button">保存</button>
+            <button class="danger-button" id="deleteButton" type="button">删除这天</button>
+          </div>
+
+          <div class="recent-section">
+            <div class="recent-heading">
+              <h3>本月记录</h3>
+              <span id="recentHint">按日期查看</span>
+            </div>
+            <div class="recent-list" id="recentList"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

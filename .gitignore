@@ -1,0 +1,7 @@
+# Local data and exports
+/backups/
+/browser-profile/
+/edge-data/
+*.zip
+*.log
+.env
